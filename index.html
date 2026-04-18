@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome AI Web Search Explorer</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="title">Awesome AI <span class="gradient-text">Search</span></h1>
+            <p class="subtitle">A curated explorer of AI-powered web search software</p>
+            
+            <div class="controls-wrapper">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="searchInput" placeholder="Search tools..." aria-label="Search tools">
+                </div>
+                
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Open Source">Open Source</button>
+                    <button class="filter-btn" data-filter="Closed Source">Closed Source</button>
+                    <button class="filter-btn" data-filter="Favorites">
+                        <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        Saved
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sort-wrapper">
+                <span class="sort-label">Sort by:</span>
+                <select id="sortSelect" class="sort-select">
+                    <option value="date-desc">Newest First</option>
+                    <option value="date-asc">Oldest First</option>
+                    <option value="name-asc">Alphabetical (A-Z)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div id="loading" class="loading-state">
+            <div class="spinner"></div>
+            <p>Fetching latest repository data...</p>
+        </div>
+        
+        <div id="grid" class="cards-grid">
+            <!-- Cards will be dynamically injected here -->
+        </div>
+        
+        <div id="no-results" class="no-results hidden">
+            <p>No tools found matching your criteria.</p>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>Interactive dashboard for <a href="https://github.com/felladrin/awesome-ai-web-search" target="_blank">awesome-ai-web-search</a></p>
+            <p class="built-with">Built with Vanilla JS & CSS • <a href="https://github.com/felladrin/awesome-ai-web-search" target="_blank">Original Repository</a></p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
